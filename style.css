@@ -1,0 +1,280 @@
+/* إعدادات عامة */
+body {
+  background-color: #141414;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+/* الشريط الجانبي */
+.sidebar {
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  background-color: #000;
+  padding-top: 60px;
+  z-index: 1000;
+}
+.sidebar a {
+  display: block;
+  padding: 10px 20px;
+  color: white;
+  text-decoration: none;
+}
+.sidebar a:hover {
+  background-color: red;
+}
+
+/* المحتوى */
+.content {
+  margin-left: 200px;
+  padding: 20px;
+}
+
+/* بطاقات الأفلام */
+.movie-card {
+  width: 180px;
+  margin: 10px;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.movie-card:hover {
+  transform: scale(1.05);
+}
+.movie-card img {
+  width: 100%;
+  border-radius: 5px;
+}
+
+/* تصنيفات */
+.category {
+  margin-top: 30px;
+}
+
+/* صف الأفلام */
+.movie-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+.movie-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* التذييل */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #111;
+  color: white;
+  margin-top: 40px;
+}
+
+.social-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 15px;
+}
+
+.icon {
+  position: relative;
+  background: #333;
+  padding: 15px;
+  border-radius: 50%;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.icon:hover {
+  transform: scale(1.2);
+}
+
+.tooltip {
+  position: absolute;
+  top: -30px;
+  background: #fff;
+  color: #333;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  white-space: nowrap;
+}
+
+.icon:hover .tooltip {
+  opacity: 1;
+  top: -40px;
+}
+
+/* ألوان مخصصة لكل أيقونة */
+.icon.facebook {
+  background: #3b5998;
+}
+
+.icon.youtube {
+  background: #ff0000;
+}
+
+.icon.tiktok {
+  background: #000;
+}
+
+
+/* زر مخصص */
+.btn-custom {
+  background-color: red;
+  color: rgb(236, 232, 232);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.btn-custom:hover {
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 8px 15px rgba(255, 0, 0, 0.6);
+}
+
+/* نماذج الإدخال */
+.form-control, .form-label {
+  color: white;
+}
+.modal-content {
+  background-color: #050404;
+  color: rgb(243, 243, 248);
+}
+
+/* الوضع الليلي والنهاري */
+.theme-toggle {
+  cursor: pointer;
+  color: red;
+  font-weight: bold;
+}
+.light-mode {
+  background-color: #f8f9fa !important;
+  color: #000 !important;
+}
+.light-mode .sidebar {
+  background-color: #fff !important;
+}
+.light-mode .sidebar a {
+  color: #000 !important;
+}
+.light-mode .form-control,
+.light-mode .form-label {
+  color: #000 !important;
+}
+
+/* نموذج الاتصال */
+#contact {
+  padding: 50px 0;
+}
+#contact .form-control {
+  background-color: #2c2c2c;
+  color: white;
+  border: none;
+}
+#contact .form-control::placeholder {
+  color: #ccc;
+}
+
+/* نص متحرك */
+.floating-text {
+  animation: float 3s ease-in-out infinite;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: rgb(200, 209, 209);
+}
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* رأس الصفحة */
+header.text-center.my-5 {
+  background: linear-gradient(to right, #1f1f1f, #2c2c2c);
+  padding: 50px;
+  border-radius: 20px;
+  color: #f0f0f0;
+  margin-bottom: 50px;
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.05), 0 10px 25px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+.floating-text {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #e4e4e4;
+}
+
+/* تقييم النجوم */
+/* تقييم النجوم */
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: center;
+  font-size: 2rem;
+  unicode-bidi: bidi-override;
+  direction: rtl;
+}
+
+.star-rating input[type="radio"] {
+  display: none;
+}
+
+.star-rating label {
+  color: #ccc;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: gold;
+}
+
+.star-rating input[type="radio"]:checked ~ label {
+  color: gold;
+}
+
+
+/* زر الإغلاق في المودال بلون أبيض */
+.modal-header .btn-close {
+  filter: invert(1);
+}
+.movie-card h5 {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  color: #fff;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px black;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.movie-card p {
+  font-size: 0.9rem;
+  color: #ccc;
+  margin-bottom: 10px;
+  padding: 0 5px;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+
+/* تأثير Hover على البطاقة */
+.movie-card:hover h5 {
+  color: #ffcc00; /* لون ذهبي عند التمرير */
+  transform: scale(1.05);
+}
+
+.movie-card:hover p {
+  color: #eee; /* تفتيح لون النص */
+}

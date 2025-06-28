@@ -1,0 +1,176 @@
+<!-- series.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <title>Series - Hammam King</title>
+  <style>
+    body { background-color: #141414; color: white; font-family: Arial, sans-serif; padding: 20px; }
+    .series-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .series-card { width: 180px; transition: transform 0.3s; cursor: pointer; }
+    .series-card:hover { transform: scale(1.05); }
+    .series-card img { width: 100%; border-radius: 5px; }
+    a { color: red; text-decoration: none; }
+
+    /* Modal styles */
+    .modal {
+      display: none; /* مخفي افتراضياً */
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+    .modal-content {
+      background-color: #222;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      color: white;
+      box-shadow: 0 0 10px #000;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-buttons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-buttons a, .modal-buttons button {
+      flex: 1;
+      padding: 10px;
+      background-color: #e50914;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    textarea {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h1>Popular Series</h1>
+  <div class="category" id="series">
+    <h2>Popular Series</h2>
+    <div class="movie-row">
+      <div class="movie-card" onclick="openModal('Game Of Thrones')">
+        <img src="images/Game of Thrones_ S1.jfif" alt="Game Of Thrones">
+        <h5>Game Of Thrones</h5>
+        <p>Game of Thrones tells the story of the struggle of powerful families for control of the Iron Throne in a fantasy world filled with magic, politics, and war.</p>
+      </div>
+      <div class="movie-card" onclick="openModal('The Sopranos')">
+        <img src="images/THE SOPRANOS.jfif" alt="The Sopranos">
+        <h5>The Sopranos</h5>
+        <p>The series revolves around Tony Soprano, an Italian-American businessman who owns a construction company in New Jersey.</p>
+      </div>
+      <div class="movie-card" onclick="openModal('Stranger Things')">
+        <img src="images/Stranger Things.jpg" alt="Stranger Things">
+        <h5>Stranger Things</h5>
+        <p>A group of kids uncover supernatural events in their town.</p>
+      </div>
+      <div class="movie-card" onclick="openModal('Breaking Bad')">
+        <img src="images/Breaking_Bad.jfif" alt="Breaking Bad">
+        <h5>Breaking Bad</h5>
+        <p>A chemistry teacher turns to making meth to secure his family’s future.</p>
+      </div>
+      <div class="movie-card" onclick="openModal('The Witcher')">
+        <img src="images/the witcher.jpg" alt="The Witcher">
+        <h5>The Witcher</h5>
+        <p>Geralt of Rivia hunts monsters in a dark and magical world.</p>
+      </div>
+    </div>
+  </div>
+  <p><a href="hammam_king.html">← Back to Home</a></p>
+
+  <!-- Modal structure -->
+  <div id="seriesModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Series Title</h2>
+      <div class="modal-buttons">
+        <a href="#" id="watchNowBtn" target="_blank">مشاهدة الآن</a>
+        <a href="#" id="downloadBtn" target="_blank">تنزيل</a>
+      </div>
+      <textarea id="commentBox" rows="4" placeholder="اكتب تعليقك هنا..."></textarea>
+      <button onclick="submitComment()">إرسال التعليق</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(seriesName) {
+      document.getElementById('modalTitle').textContent = seriesName;
+      // روابط مؤقتة، ممكن تعديلها حسب السلسلة
+      const watchLinks = {
+        "Game Of Thrones": "https://example.com/watch/game-of-thrones",
+        "The Sopranos": "https://example.com/watch/the-sopranos",
+        "Stranger Things": "https://example.com/watch/stranger-things",
+        "Breaking Bad": "https://example.com/watch/breaking-bad",
+        "The Witcher": "https://example.com/watch/the-witcher"
+      };
+      const downloadLinks = {
+        "Game Of Thrones": "https://example.com/download/game-of-thrones",
+        "The Sopranos": "https://example.com/download/the-sopranos",
+        "Stranger Things": "https://example.com/download/stranger-things",
+        "Breaking Bad": "https://example.com/download/breaking-bad",
+        "The Witcher": "https://example.com/download/the-witcher"
+      };
+
+      // تعيين الروابط
+      document.getElementById('watchNowBtn').href = watchLinks[seriesName] || "#";
+      document.getElementById('downloadBtn').href = downloadLinks[seriesName] || "#";
+
+      // إفراغ مربع التعليق
+      document.getElementById('commentBox').value = "";
+
+      // عرض النافذة
+      document.getElementById('seriesModal').style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById('seriesModal').style.display = "none";
+    }
+
+    // إغلاق المودال عند النقر خارج المحتوى
+    window.onclick = function(event) {
+      const modal = document.getElementById('seriesModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+
+    function submitComment() {
+      const comment = document.getElementById('commentBox').value.trim();
+      if(comment === "") {
+        alert("يرجى كتابة تعليق قبل الإرسال.");
+        return;
+      }
+      alert("شكراً لتعليقك: " + comment);
+      // هنا يمكنكي إضافة كود لإرسال التعليق إلى سيرفر أو تخزينه
+      document.getElementById('commentBox').value = "";
+    }
+  </script>
+</body>
+</html>

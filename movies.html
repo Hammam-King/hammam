@@ -1,0 +1,173 @@
+<!-- movies.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="style.css" />
+  <title>Movies - Hammam King</title>
+  <style>
+    body { background-color: #141414; color: white; font-family: Arial, sans-serif; padding: 20px; }
+    .series-grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+    .series-card { width: 180px; transition: transform 0.3s; cursor: pointer; }
+    .series-card:hover { transform: scale(1.05); }
+    .series-card img { width: 100%; border-radius: 5px; }
+    a { color: red; text-decoration: none; }
+
+    /* Modal styles */
+    .modal {
+      display: none; /* مخفي افتراضياً */
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+    }
+    .modal-content {
+      background-color: #222;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 400px;
+      color: white;
+      box-shadow: 0 0 10px #000;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .modal-buttons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-buttons a, .modal-buttons button {
+      flex: 1;
+      padding: 10px;
+      background-color: #e50914;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    textarea {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <h1>Popular Movies</h1>
+  <div class="movie-row">
+    <div class="movie-card" onclick="openModal('The Shawshank Redemption')">
+      <img src="images/The Shawshank Redemption.jfif" alt="The Shawshank Redemption">
+      <h5>The Shawshank Redemption</h5>
+      <p>The Shawshank Redemption is about a wrongfully imprisoned man who insists on freedom and hope inside prison.</p>
+    </div>
+    <div class="movie-card" onclick="openModal('FORD VS FERRARI')">
+      <img src="images/FORD VS FERRARI.jfif" alt="FORD VS FERRARI">
+      <h5>FORD VS FERRARI</h5>
+      <p>Ford v Ferrari tells the story of Ford's challenge to defeat Ferrari in a famous car race.</p>
+    </div>
+    <div class="movie-card" onclick="openModal('Inception')">
+      <img src="images/incepcion.jpg" alt="Inception">
+      <h5>Inception</h5>
+      <p>A skilled thief uses dream-sharing technology to steal secrets.</p>
+    </div>
+    <div class="movie-card" onclick="openModal('Avengers')">
+      <img src="images/avengers.jpg" alt="Avengers">
+      <h5>Avengers</h5>
+      <p>Earth’s mightiest heroes team up to fight global threats.</p>
+    </div>
+    <div class="movie-card" onclick="openModal('Interstellar')">
+      <img src="images/interstelar.jpg" alt="Interstellar">
+      <h5>Interstellar</h5>
+      <p>A group of explorers travel through a wormhole in space.</p>
+    </div>
+  </div>
+
+  <p><a href="hammam_king.html">← Back to Home</a></p>
+
+  <!-- Modal structure -->
+  <div id="movieModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Movie Title</h2>
+      <div class="modal-buttons">
+        <a href="#" id="watchNowBtn" target="_blank">مشاهدة الآن</a>
+        <a href="#" id="downloadBtn" target="_blank">تنزيل</a>
+      </div>
+      <textarea id="commentBox" rows="4" placeholder="اكتب تعليقك هنا..."></textarea>
+      <button onclick="submitComment()">إرسال التعليق</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(movieName) {
+      document.getElementById('modalTitle').textContent = movieName;
+
+      // روابط مؤقتة، عدلها حسب الحاجة
+      const watchLinks = {
+        "The Shawshank Redemption": "https://example.com/watch/shawshank",
+        "FORD VS FERRARI": "https://example.com/watch/ford-vs-ferrari",
+        "Inception": "https://example.com/watch/inception",
+        "Avengers": "https://example.com/watch/avengers",
+        "Interstellar": "https://example.com/watch/interstellar"
+      };
+
+      const downloadLinks = {
+        "The Shawshank Redemption": "https://example.com/download/shawshank",
+        "FORD VS FERRARI": "https://example.com/download/ford-vs-ferrari",
+        "Inception": "https://example.com/download/inception",
+        "Avengers": "https://example.com/download/avengers",
+        "Interstellar": "https://example.com/download/interstellar"
+      };
+
+      document.getElementById('watchNowBtn').href = watchLinks[movieName] || "#";
+      document.getElementById('downloadBtn').href = downloadLinks[movieName] || "#";
+
+      document.getElementById('commentBox').value = "";
+
+      document.getElementById('movieModal').style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById('movieModal').style.display = "none";
+    }
+
+    // إغلاق المودال عند النقر خارج المحتوى
+    window.onclick = function(event) {
+      const modal = document.getElementById('movieModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+
+    function submitComment() {
+      const comment = document.getElementById('commentBox').value.trim();
+      if(comment === "") {
+        alert("يرجى كتابة تعليق قبل الإرسال.");
+        return;
+      }
+      alert("شكراً لتعليقك: " + comment);
+      // هنا يمكنك إضافة كود لإرسال التعليق إلى سيرفر أو تخزينه
+      document.getElementById('commentBox').value = "";
+    }
+  </script>
+</body>
+</html>
